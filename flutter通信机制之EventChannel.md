@@ -55,4 +55,4 @@ FlutterEventChannel *eventChannal = [FlutterEventChannel eventChannelWithName:@"
 ##### PS：原生相关的交互，并将参数以字典的形式保存在self.eventSink中，传递给flutter端（例如：self.eventSink(@{@"NAME": @"TEST_NAME"})）
 
 
-相关链接：[flutter通信机制之MethodChannel](https://github.com/kingsic/flutterkit/wiki/flutter通信机制之MethodChannel)
+## 相关链接：[flutter通信机制之MethodChannel](https://github.com/kingsic/flutterkit/wiki/flutter通信机制之MethodChannel)
