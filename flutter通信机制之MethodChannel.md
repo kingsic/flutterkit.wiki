@@ -1,9 +1,9 @@
 
-flutter与原生通信我们需要用到MethodChannel，MethodChannel通过名字我们就可以知道是方法渠道，主要用于调用原生的一些api
+flutter与原生通信我们需要用到MethodChannel，通过名字我们就可以知道是方法渠道，主要用于与客户端通信
 
-## flutter工程配置
+## flutter端配置
 
-1、创建一个flutter类（例如：flutter_native），用于管理与原生的一些通信方法
+1、创建一个类（例如：flutter_native），用于管理与原生的一些通信方法
 
 2、创建 MethodChannel 实例
 ```
@@ -16,11 +16,10 @@ static Future<void> toNative() async {
   await _methodChannel.invokeMethod('toNativeMethod');
 }
 ```
-invokeMethod()方法需要两个参数，一个是比传参数String类型的方法名；一个是可选参数dynamic类型的传递参数
+invokeMethod()方法需要两个参数，一个是String类型的必传参数；一个是dynamic类型的可选参数
 
-到这里flutter端的配置已经完成了，接下来就是客户端的配置了，这里以iOS为例（安卓同理）
 
-## 客户端工程配置
+## 客户端配置（iOS为例）
 
 1、创建一个类（例如：FlutterNativePluginRegistrant），用于管理原生与flutter的一些通信
 
@@ -31,19 +30,23 @@ FlutterNativePluginRegistrant.register(with: self.registrar(forPlugin: "FlutterN
 
 3、FlutterNativePluginRegistrant配置
 * 遵循FlutterPlugin代理
-* 实现registerWithRegistrar方法和handleMethodCall:result方法
+* 实现registerWithRegistrar和handleMethodCall:result方法
 
-* registerWithRegistrar方法配置
+#### registerWithRegistrar方法配置
 ```
 FlutterMethodChannel *channel = [FlutterMethodChannel methodChannelWithName:@"METHOD_CHANNEL" binaryMessenger: [registrar messenger]];
 FlutterNativePluginRegistrant *instance = [[FlutterNativePluginRegistrant alloc] init];
 [registrar addMethodCallDelegate:instance channel:channel];
 ```
 
-* handleMethodCall:result方法配置
+##### PS：methodChannelWithName方法名要与flutter端初始化MethodChannel相对应
+
+#### handleMethodCall:result方法配置
 ```
 if ([call.method isEqualToString:@"toNativeMethod"]) {
-
+    在此实现原生的一些代码
 }
 ```
+
+##### PS：该方法的第一个参数为：FlutterMethodCall，该参数的里面有个method属性，通过调用该属性来判断与flutter对应的通信方法
 
