@@ -34,8 +34,9 @@ FlutterNativePluginRegistrant.register(with: self.registrar(forPlugin: "FlutterN
 
 #### registerWithRegistrar方法配置
 ```
-FlutterMethodChannel *channel = [FlutterMethodChannel methodChannelWithName:@"METHOD_CHANNEL" binaryMessenger: [registrar messenger]];
 FlutterNativePluginRegistrant *instance = [[FlutterNativePluginRegistrant alloc] init];
+
+FlutterMethodChannel *channel = [FlutterMethodChannel methodChannelWithName:@"METHOD_CHANNEL" binaryMessenger: [registrar messenger]];
 [registrar addMethodCallDelegate:instance channel:channel];
 ```
 
