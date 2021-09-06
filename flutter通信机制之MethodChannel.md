@@ -25,12 +25,14 @@ invokeMethod()方法需要两个参数，一个是比传参数String类型的方
 3、FlutterNativePluginRegistrant配置
 * 遵循FlutterPlugin代理
 * 实现registerWithRegistrar方法和handleMethodCall:result方法
+
 registerWithRegistrar方法配置
 ```
 FlutterMethodChannel *channel = [FlutterMethodChannel methodChannelWithName:@"METHOD_CHANNEL" binaryMessenger: [registrar messenger]];
 FlutterNativePluginRegistrant *instance = [[FlutterNativePluginRegistrant alloc] init];
 [registrar addMethodCallDelegate:instance channel:channel];
 ```
+
 handleMethodCall:result方法配置
 ```
 if ([call.method isEqualToString:@"toNativeMethod"]) {
