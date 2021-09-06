@@ -1,8 +1,7 @@
-本篇文章我们简单介绍下flutter与原生的通信
 
-flutter与原生通信我们需要用到MethodChannel，MethodChannel看名字我们就可以知道是方法渠道，主要用于调用原生的一些api
+flutter与原生通信我们需要用到MethodChannel，MethodChannel通过名字我们就可以知道是方法渠道，主要用于调用原生的一些api
 
-## flutter相关代码配置
+## flutter工程配置
 
 1、创建一个flutter类（例如：flutter_native），用于管理与原生的一些通信方法
 
@@ -17,7 +16,7 @@ invokeMethod()方法需要两个参数，一个是比传参数String类型的方
 
 到这里flutter端的配置已经完成了，接下来就是客户端的配置了，这里以iOS为例（安卓同理）
 
-## 客户端的配置
+## 客户端工程配置
 
 1、创建一个类（例如：FlutterNativePluginRegistrant），用于管理原生与flutter的一些通信
 
@@ -26,4 +25,16 @@ invokeMethod()方法需要两个参数，一个是比传参数String类型的方
 3、FlutterNativePluginRegistrant配置
 * 遵循FlutterPlugin代理
 * 实现registerWithRegistrar方法和handleMethodCall:result方法
+registerWithRegistrar方法配置
+```
+FlutterMethodChannel *channel = [FlutterMethodChannel methodChannelWithName:@"METHOD_CHANNEL" binaryMessenger: [registrar messenger]];
+FlutterNativePluginRegistrant *instance = [[FlutterNativePluginRegistrant alloc] init];
+[registrar addMethodCallDelegate:instance channel:channel];
+```
+handleMethodCall:result方法配置
+```
+if ([call.method isEqualToString:@"toNativeMethod"]) {
+
+}
+```
 
