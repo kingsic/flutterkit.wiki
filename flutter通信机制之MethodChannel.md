@@ -51,3 +51,6 @@ if ([call.method isEqualToString:@"toNativeMethod"]) {
 
 ##### PS：该方法的第一个参数为：FlutterMethodCall，该参数的里面有个method属性，通过调用该属性来判断与flutter对应的通信方法
 
+
+## 相关文章连接[flutter通信机制之EventChannel](https://github.com/kingsic/flutterkit/wiki/flutter通信机制之EventChannel)
+
