@@ -1,1 +1,1 @@
-[flutter与原生交互及原生与flutter交互](https://github.com/kingsic/flutterkit/wiki/flutter与原生交互及原生与flutter交互)
+[flutter通信机制之MethodChannel](https://github.com/kingsic/flutterkit/wiki/flutter通信机制之MethodChannel)
